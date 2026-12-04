@@ -1,8 +1,8 @@
 import { mdiInformationOutline } from "@mdi/js";
 import type {
   HassConfig,
-  HassEntities,
-  HassEntity,
+  HassEntityState,
+  HassEntityStates,
 } from "home-assistant-js-websocket";
 import { css, html, LitElement, nothing } from "lit";
 import { customElement, state } from "lit/decorators";
@@ -65,7 +65,7 @@ class HuiEnergyCarbonGaugeCard extends LitElement implements LovelaceCard {
 
   @state()
   @consumeEntityState({ entityIdPath: ["_data", "co2SignalEntity"] })
-  private _co2State?: HassEntity;
+  private _co2State?: HassEntityState;
 
   @state()
   @consume({ context: internationalizationContext, subscribe: true })
@@ -87,7 +87,7 @@ class HuiEnergyCarbonGaugeCard extends LitElement implements LovelaceCard {
      there to say, assume it will. */
   @state()
   @consume({ context: statesContext, subscribe: true })
-  @transform<HassEntities, boolean>({
+  @transform<HassEntityStates, boolean>({
     transformer: function (this: HuiEnergyCarbonGaugeCard, states) {
       if (!this._entities || !states) {
         return true;

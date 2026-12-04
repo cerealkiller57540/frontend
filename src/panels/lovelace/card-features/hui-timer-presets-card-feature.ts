@@ -1,7 +1,7 @@
 import { mdiTimerOutline } from "@mdi/js";
 import type {
   Connection,
-  HassEntity,
+  HassEntityState,
   UnsubscribeFunc,
 } from "home-assistant-js-websocket";
 import type { PropertyValues } from "lit";
@@ -48,7 +48,9 @@ import type {
 /* How long to wait for the entity's settings before showing without them */
 const ENTRY_TIMEOUT = 5000;
 
-const supportsTimerPresetsCardFeatureFromState = (stateObj: HassEntity) => {
+const supportsTimerPresetsCardFeatureFromState = (
+  stateObj: HassEntityState
+) => {
   const domain = computeDomain(stateObj.entity_id);
   return domain === "timer";
 };
@@ -73,7 +75,7 @@ class HuiTimerPresetsCardFeature
 
   @state()
   @consumeEntityState({ entityIdPath: ["context", "entity_id"] })
-  private _stateObj?: HassEntity;
+  private _stateObj?: HassEntityState;
 
   @state()
   @consumeLocalize()

@@ -5,7 +5,7 @@ import { customElement, property, state } from "lit/decorators";
 import type {
   Connection,
   UnsubscribeFunc,
-  HassEntity,
+  HassEntityState,
 } from "home-assistant-js-websocket";
 import { consume } from "../../../common/decorators/consume";
 import {
@@ -50,7 +50,7 @@ const PILL_MIN_SIZE = 32;
 const ENTRY_TIMEOUT = 5000;
 
 const supportsLightColorFavoritesCardFeatureFromState = (
-  stateObj: HassEntity
+  stateObj: HassEntityState
 ) => {
   const domain = computeDomain(stateObj.entity_id);
   return domain === "light" && lightSupportsFavoriteColors(stateObj);

@@ -2,8 +2,8 @@ import { ResizeController } from "@lit-labs/observers/resize-controller";
 import type {
   Connection,
   HassConfig,
-  HassEntities,
-  HassEntity,
+  HassEntityStates,
+  HassEntityState,
   UnsubscribeFunc,
 } from "home-assistant-js-websocket";
 import type { PropertyValues } from "lit";
@@ -43,7 +43,7 @@ import type {
   LovelaceCardFeatureContext,
 } from "./types";
 
-const supportsTrendGraphCardFeatureFromState = (stateObj: HassEntity) => {
+const supportsTrendGraphCardFeatureFromState = (stateObj: HassEntityState) => {
   const domain = computeDomain(stateObj.entity_id);
   return domain === "sensor" && isNumericFromAttributes(stateObj.attributes);
 };
@@ -74,7 +74,7 @@ class HuiHistoryChartCardFeature
 
   @state()
   @consumeEntityState({ entityIdPath: ["context", "entity_id"] })
-  private _stateObj?: HassEntity;
+  private _stateObj?: HassEntityState;
 
   @state()
   @consume({ context: configContext, subscribe: true })
@@ -94,7 +94,7 @@ class HuiHistoryChartCardFeature
   private _connection?: Connection;
 
   @consume({ context: statesContext, subscribe: true })
-  private _states?: HassEntities;
+  private _states?: HassEntityStates;
 
   @state() private _coordinates?: [number, number][];
 
